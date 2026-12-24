@@ -22,6 +22,24 @@ class Gesture:
         return feature_vector
 
 
+def is_gesture_okay(points):
+    deduped: list[tuple[int, int]] = []
+
+    deduped = dedup_adjacent(points)
+    
+    if len(deduped) < 2:
+        return False
+
+    length = 0.0
+    for i in range(1, len(deduped)):
+        x0, y0 = deduped[i-1]
+        x1, y1 = deduped[i]
+        length += math.hypot(x1-x0, y1-y0)
+    
+    if length < 10.0:
+        return False
+    return True
+
 
 def dedup_adjacent(points: list[Point]) -> list[Point]:
     deduped = []

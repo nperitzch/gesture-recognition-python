@@ -3,8 +3,8 @@ import tkinter as tk
 from pathlib import Path
 
 from ui.gesture_canvas import GestureCanvas
-from gesture_store import load_classes, is_gesture_okay, write_gesture, delete_last_gesture
-
+from gesture_store import load_classes, write_gesture, delete_last_gesture
+from core.gesture import is_gesture_okay
 
 class Recorder:
     def __init__(self, root: tk.Tk, classes: list[str], gestures_file: Path):
