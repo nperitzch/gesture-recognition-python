@@ -1,0 +1,5 @@
+alfa
+beta
+gama
+delta
+epsilon
