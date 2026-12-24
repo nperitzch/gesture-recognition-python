@@ -15,7 +15,11 @@ def load_gestures(path: Path) -> list[Gesture]:
             label = parts[0]
             coords = parts[1:]
             points = []
-            for i in range(0, len(coords)-1 , 2):
+
+            if len(coords) % 2 != 0:
+                raise ValueError("Length of features should be even (x + y)")           
+
+            for i in range(0, len(coords), 2):
                 point = (int(coords[i]), int(coords[i+1]))
                 points.append(point)
             gestures.append(Gesture(label, points)) 

@@ -1,4 +1,3 @@
-from pathlib import Path
 import math
 
 Point = tuple[int, int]
@@ -65,14 +64,16 @@ def calculate_lengths(points) -> tuple[float, list[float]]:
     return (s_list[-1], s_list) 
 
 def uniform_sampling(points, M) -> list[fPoint]:
+    if M < 2:
+        raise ValueError("M must be at least 2") 
+    
+    if not is_gesture_okay(points):
+        raise ValueError("Gesture is too short, and can't be sampled")
     
     length, s_list = calculate_lengths(points) 
     
     sampled_points = []
     
-    if M < 2 or length < 10:
-        raise ValueError("Gesture is too short, and can't be sampled")
-
     for k in range(M):
         if k == M - 1:
             last_point = (float(points[-1][0]), float(points[-1][1]))
