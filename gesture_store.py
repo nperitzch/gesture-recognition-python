@@ -1,7 +1,10 @@
 from pathlib import Path
 
+Point = tuple[int, int]
+fPoint = tuple[float, float]
 
-def load_classes(path):
+
+def load_classes(path: Path) -> list[str]:
     classes = []
     
     with open(path, "r") as f:
@@ -11,7 +14,7 @@ def load_classes(path):
                 classes.append(name)
     return classes
 
-def write_gesture(path, label, points):
+def write_gesture(path: Path, label: str, points: list[Point]) -> None:
     coords = ""
     for x, y in points:
         coords += f"{x} {y} "
@@ -19,7 +22,7 @@ def write_gesture(path, label, points):
     with open(path, "a") as f:
         f.write(f"{label} {coords}\n")
 
-def delete_last_gesture(path):
+def delete_last_gesture(path: Path) -> str | None:
     path = Path(path)
     if not path.exists():
         return None

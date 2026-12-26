@@ -27,12 +27,12 @@ def load_gestures(path: Path) -> list[Gesture]:
     return gestures
 
 
-def create_line(features, label):
+def create_line(features: list[float], label: list[int]) -> str:
     feat_str = " ".join(str(feat) for feat in features)
     label_str = " ".join(str(cl) for cl in label)
     return f"{feat_str} {label_str}\n"
 
-def write_dataset(path: Path, gestures: list[Gesture], classes: list[str], M: int, with_reversed: bool = False):
+def write_dataset(path: Path, gestures: list[Gesture], classes: list[str], M: int, with_reversed: bool = False) -> None:
 
     with open(path, "w") as f:
         f.write(f"# M {M}\n")
@@ -70,7 +70,7 @@ def reverse_features(features: list[float]) -> list[float]:
 
 
 
-def one_hot(label, classes) -> list[int]:
+def one_hot(label: str, classes: list[str]) -> list[int]:
     if label not in classes:
         raise ValueError(f"Unknown class label: {label}")    
 

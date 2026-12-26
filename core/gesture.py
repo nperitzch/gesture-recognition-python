@@ -21,8 +21,8 @@ class Gesture:
         return feature_vector
 
 
-def is_gesture_okay(points):
-    deduped: list[tuple[int, int]] = []
+def is_gesture_okay(points: list[Point]) -> bool:
+    deduped: list[Point] = []
 
     deduped = dedup_adjacent(points)
     
@@ -47,7 +47,7 @@ def dedup_adjacent(points: list[Point]) -> list[Point]:
             deduped.append(point)
     return deduped
 
-def calculate_lengths(points) -> tuple[float, list[float]]:
+def calculate_lengths(points: list[Point]) -> tuple[float, list[float]]:
     if len(points) < 2:
         raise ValueError("Expected at least 2 points")
 
@@ -63,7 +63,7 @@ def calculate_lengths(points) -> tuple[float, list[float]]:
         last_point = point
     return (s_list[-1], s_list) 
 
-def uniform_sampling(points, M) -> list[fPoint]:
+def uniform_sampling(points: list[Point], M: int) -> list[fPoint]:
     if M < 2:
         raise ValueError("M must be at least 2") 
     
@@ -98,7 +98,7 @@ def uniform_sampling(points, M) -> list[fPoint]:
     
     return sampled_points
 
-def center_points(points, M) -> list[fPoint]:
+def center_points(points: list[fPoint], M: int) -> list[fPoint]:
     centered_points = []
 
     sum_x = 0
@@ -115,7 +115,7 @@ def center_points(points, M) -> list[fPoint]:
     
     return centered_points
 
-def scale_points(centered_points):
+def scale_points(centered_points: list[fPoint]) -> list[fPoint]:
     
     max_coord = 0.0
     

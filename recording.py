@@ -32,7 +32,7 @@ class Recorder:
             height = 300,
             bg="white"
         )
-        self.canvas.pack(padx=8, pady=(0, 6)) # ??
+        self.canvas.pack(padx=8, pady=(0, 6))
         tk.Label(root, textvariable=self.status_var, anchor="w").pack(fill=tk.X, padx=8, pady=(0, 6))
 
     def remove_last(self): 
@@ -56,7 +56,7 @@ def main():
         print("Usage: python snimanje.py <nazivi.txt> <geste.txt>")
         sys.exit(1)
 
-    classes = load_classes(sys.argv[1])
+    classes = load_classes(Path(sys.argv[1]))
     gestures_file = Path(sys.argv[2])
 
     root = tk.Tk()
